@@ -2,7 +2,11 @@
  * Schema Validator - validates payloads against JSON Schema
  */
 
-import Ajv, { ValidateFunction, ErrorObject } from 'ajv';
+// Ajv's default export is the draft-07 validator. MPL's registry schemas and
+// documentation declare JSON Schema 2020-12, so we must use the 2020-12 class
+// explicitly -- otherwise 2020-12 schemas are silently validated as draft-07.
+import Ajv2020 from 'ajv/dist/2020';
+import type { ValidateFunction, ErrorObject } from 'ajv';
 import addFormats from 'ajv-formats';
 
 export interface ValidationError {
@@ -17,14 +21,18 @@ export interface ValidationResult {
 }
 
 export class SchemaValidator {
-  private ajv: Ajv;
+  private ajv: Ajv2020;
   private validators: Map<string, ValidateFunction>;
 
   constructor() {
-    this.ajv = new Ajv({
+    this.ajv = new Ajv2020({
       allErrors: true,
       verbose: true,
       strict: false,
+      // 2020-12 treats `format` as an annotation rather than an assertion.
+      // MPL's registry relies on `format`, so assert it explicitly and keep
+      // behaviour aligned with the Rust core.
+      validateFormats: true,
     });
     addFormats(this.ajv);
     this.validators = new Map();

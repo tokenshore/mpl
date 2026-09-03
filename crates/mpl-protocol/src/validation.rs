@@ -20,6 +20,28 @@ pub const DEFAULT_MAX_SCHEMAS: usize = 1000;
 /// Default maximum nesting depth for JSON payloads
 pub const DEFAULT_MAX_NESTING_DEPTH: usize = 50;
 
+/// Does this schema's `$schema` name a JSON Schema dialect the validator
+/// understands?
+///
+/// Returns `false` both when `$schema` is absent and when it holds something
+/// that is not a dialect URI -- for instance an MPL document-type identifier.
+/// In either case the caller supplies MPL's default dialect (2020-12) rather
+/// than letting the underlying crate fall back to Draft 7.
+fn declares_known_dialect(schema: &Value) -> bool {
+    const KNOWN: [&str; 5] = [
+        "https://json-schema.org/draft/2020-12/schema",
+        "https://json-schema.org/draft/2019-09/schema",
+        "http://json-schema.org/draft-07/schema",
+        "http://json-schema.org/draft-06/schema",
+        "http://json-schema.org/draft-04/schema",
+    ];
+    schema
+        .get("$schema")
+        .and_then(Value::as_str)
+        .map(|url| KNOWN.contains(&url.trim_end_matches('#')))
+        .unwrap_or(false)
+}
+
 /// Schema validator with caching for performance
 pub struct SchemaValidator {
     /// Cached compiled schemas
@@ -59,8 +81,34 @@ impl SchemaValidator {
             )));
         }
 
-        let compiled = JSONSchema::options()
-            .with_draft(Draft::Draft7)
+        let mut options = JSONSchema::options();
+
+        // Dialect resolution. The crate's precedence is: an explicitly set draft
+        // beats the schema's own `$schema`, which beats the crate default of
+        // Draft 7. Setting a draft unconditionally therefore overrides whatever
+        // the schema declares -- which is how MPL ended up validating its
+        // 2020-12 registry schemas as Draft 7.
+        //
+        // So: only set a default when the schema declares no *recognised*
+        // dialect, and let `$schema` win whenever it names one.
+        //
+        // The presence of `$schema` is not enough on its own. Several registry
+        // documents use `$schema` to name an MPL document type rather than a
+        // JSON Schema dialect (for example
+        // `https://mpl.dev/schemas/assertions.json`). The crate cannot map
+        // those to a draft and silently falls back to its own default of
+        // Draft 7, so we have to detect them ourselves.
+        if !declares_known_dialect(&schema) {
+            options.with_draft(Draft::Draft202012);
+        }
+
+        // Under 2020-12 `format` is an annotation, not an assertion, so the
+        // crate stops checking it by default. MPL's registry relies on `format`
+        // (date-time, email, uri), so assert it explicitly and keep the
+        // behaviour identical to what Draft 7 gave us.
+        options.should_validate_formats(true);
+
+        let compiled = options
             .compile(&schema)
             .map_err(|e| MplError::Validation(format!("Invalid schema for {}: {}", stype, e)))?;
 
@@ -387,5 +435,132 @@ mod tests {
             .build();
 
         assert!(validator.has_schema("org.test.Test.v1"));
+    }
+
+    // --- JSON Schema dialect tests -------------------------------------
+    //
+    // MPL's registry schemas and public documentation declare JSON Schema
+    // 2020-12. These tests pin that the validator actually honours it.
+    //
+    // `unevaluatedProperties` is the discriminator: jsonschema 0.18 enforces it
+    // only under 2020-12 and ignores it under Draft 7. Note that several other
+    // 2020-12 keywords -- `prefixItems`, `dependentRequired`, array-form
+    // `items` -- are NOT draft-gated by this crate and are applied under both,
+    // so they cannot be used to tell the dialects apart.
+
+    fn unevaluated_schema(dialect: Option<&str>) -> Value {
+        let mut schema = json!({
+            "type": "object",
+            "properties": {"a": {"type": "integer"}},
+            "unevaluatedProperties": false
+        });
+        if let Some(d) = dialect {
+            schema["$schema"] = json!(d);
+        }
+        schema
+    }
+
+    #[test]
+    fn test_declared_2020_12_dialect_is_honoured() {
+        let mut validator = SchemaValidator::new();
+        validator
+            .register(
+                "org.test.Unevaluated.v1",
+                unevaluated_schema(Some("https://json-schema.org/draft/2020-12/schema")),
+            )
+            .unwrap();
+
+        let result = validator
+            .validate("org.test.Unevaluated.v1", &json!({"a": 1, "b": 2}))
+            .unwrap();
+        assert!(
+            !result.valid,
+            "schema declares 2020-12, so unevaluatedProperties must be enforced; \
+             validating as Draft 7 would silently ignore it"
+        );
+    }
+
+    #[test]
+    fn test_absent_dialect_defaults_to_2020_12() {
+        let mut validator = SchemaValidator::new();
+        validator
+            .register("org.test.NoDialect.v1", unevaluated_schema(None))
+            .unwrap();
+
+        let result = validator
+            .validate("org.test.NoDialect.v1", &json!({"a": 1, "b": 2}))
+            .unwrap();
+        assert!(
+            !result.valid,
+            "with no $schema the validator must default to 2020-12, not Draft 7"
+        );
+    }
+
+    #[test]
+    fn test_explicitly_declared_draft7_is_respected() {
+        let mut validator = SchemaValidator::new();
+        validator
+            .register(
+                "org.test.Draft7.v1",
+                unevaluated_schema(Some("http://json-schema.org/draft-07/schema#")),
+            )
+            .unwrap();
+
+        // Draft 7 has no unevaluatedProperties, so the extra key is allowed.
+        // We must not force 2020-12 over a dialect the schema declares.
+        let result = validator
+            .validate("org.test.Draft7.v1", &json!({"a": 1, "b": 2}))
+            .unwrap();
+        assert!(
+            result.valid,
+            "a schema that explicitly declares Draft 7 must be validated as Draft 7"
+        );
+    }
+
+    #[test]
+    fn test_non_dialect_schema_keyword_still_defaults_to_2020_12() {
+        // Several registry documents put an MPL document-type URI in `$schema`
+        // rather than a JSON Schema dialect. The underlying crate cannot map
+        // those to a draft and falls back to Draft 7, so MPL must detect the
+        // case and apply its own 2020-12 default.
+        let mut validator = SchemaValidator::new();
+        let mut schema = unevaluated_schema(None);
+        schema["$schema"] = json!("https://mpl.dev/schemas/assertions.json");
+        validator.register("org.test.MplDocType.v1", schema).unwrap();
+
+        let result = validator
+            .validate("org.test.MplDocType.v1", &json!({"a": 1, "b": 2}))
+            .unwrap();
+        assert!(
+            !result.valid,
+            "a non-dialect $schema value must not silently downgrade validation to Draft 7"
+        );
+    }
+
+    #[test]
+    fn test_format_still_asserted_under_2020_12() {
+        // 2020-12 makes `format` an annotation rather than an assertion by
+        // default. 23 registry schemas rely on `format`, so MPL enables format
+        // assertion explicitly. Without that override this test lets a bad
+        // date-time through.
+        let mut validator = SchemaValidator::new();
+        validator
+            .register(
+                "org.test.Format.v1",
+                json!({
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "string",
+                    "format": "date-time"
+                }),
+            )
+            .unwrap();
+
+        let result = validator
+            .validate("org.test.Format.v1", &json!("not-a-date"))
+            .unwrap();
+        assert!(
+            !result.valid,
+            "format assertion must stay enabled when moving to 2020-12"
+        );
     }
 }

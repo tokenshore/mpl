@@ -7,7 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **JSON Schema dialect mismatch.** The registry, README and documentation all
+  declare JSON Schema 2020-12, but `SchemaValidator` called
+  `.with_draft(Draft::Draft7)`, which takes precedence over a schema's own
+  `$schema` keyword. Every 2020-12 schema in the registry was therefore being
+  validated as Draft 7, silently ignoring 2020-12-only keywords. The validator
+  now honours `$schema` when it names a recognised dialect and defaults to
+  2020-12 when it does not.
+  - The `draft202012` feature is now enabled on the `jsonschema` dependency;
+    without it the `Draft202012` variant is not compiled in at all.
+  - `$schema` values that are *not* dialect URIs (several registry documents use
+    `$schema` for an MPL document type, e.g. `https://mpl.dev/schemas/
+    assertions.json`) no longer fall through to the crate's Draft 7 default.
+  - `format` assertion is now enabled explicitly. 2020-12 downgrades `format`
+    from an assertion to an annotation, and 23 registry schemas rely on it, so
+    without this the dialect fix would have silently stopped validating
+    `date-time`, `email` and `uri`.
+- **TypeScript SDK validated 2020-12 schemas as draft-07.** `schema-validator.ts`
+  imported Ajv's default export, which is the draft-07 class. It now uses
+  `ajv/dist/2020` with `validateFormats: true`, matching the Rust core.
+
+
 ### Added
+- `crates/mpl-protocol/tests/registry_dialect_test.rs`: walks the real
+  `registry/` tree and asserts every schema document compiles through
+  `SchemaValidator`, and that none declares an unsupported JSON Schema dialect.
+- Dialect regression tests in `validation.rs` covering: a declared 2020-12
+  schema, an absent `$schema`, an explicitly declared Draft 7 schema, a
+  non-dialect `$schema` value, and continued `format` assertion.
 - `mpl_core::util::expand_tilde(&str) -> PathBuf` shared utility with unit tests.
 - 16 integration tests for `mpl-registry-api` covering every handler, the
   cache, the state path helpers, and the error → HTTP status mapping.

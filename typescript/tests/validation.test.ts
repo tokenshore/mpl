@@ -154,3 +154,32 @@ describe('Semantic Hash', () => {
     });
   });
 });
+
+describe('JSON Schema dialect', () => {
+  // MPL declares JSON Schema 2020-12. `unevaluatedProperties` is a 2020-12
+  // keyword that draft-07 ignores, so it distinguishes the two dialects.
+  const schema2020 = {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    type: 'object',
+    properties: { a: { type: 'integer' } },
+    unevaluatedProperties: false,
+  };
+
+  it('enforces 2020-12 keywords', () => {
+    const validator = new SchemaValidator();
+    validator.register('org.test.Unevaluated.v1', schema2020);
+    const result = validator.validate('org.test.Unevaluated.v1', { a: 1, b: 2 });
+    expect(result.valid).toBe(false);
+  });
+
+  it('still asserts format under 2020-12', () => {
+    const validator = new SchemaValidator();
+    validator.register('org.test.Format.v1', {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      type: 'string',
+      format: 'date-time',
+    });
+    const result = validator.validate('org.test.Format.v1', 'not-a-date');
+    expect(result.valid).toBe(false);
+  });
+});
