@@ -299,10 +299,9 @@ documentation/          Documentation site (MkDocs → docs.skelfresearch.com/mp
 
 See the [Contributing Guide](https://docs.skelfresearch.com/mpl/community/contributing/) for development setup and workflow.
 
-## Part of the tokenshore software factory
+## Related projects
 
-mpl checks every persona and tool message in the factory against a typed contract. See [tokenshore/factory](https://github.com/tokenshore/factory) for how
-the parts fit together.
+mpl stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
 
 ## License
 
