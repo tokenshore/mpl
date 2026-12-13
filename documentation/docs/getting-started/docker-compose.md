@@ -7,7 +7,7 @@ Deploy the full MPL stack locally with Docker Compose. This includes the proxy, 
 ## Quick Deploy
 
 ```bash
-git clone https://github.com/Skelf-Research/mpl.git
+git clone https://github.com/tokenshore/mpl.git
 cd mpl
 
 # Start core services (proxy + demo server)

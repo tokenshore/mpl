@@ -2,8 +2,8 @@ site_name: MPL Documentation
 site_url: https://docs.skelfresearch.com/mpl/
 site_description: "Meaning Protocol Layer - Semantic governance for AI agents in regulated environments"
 site_author: Skelf Research
-repo_url: https://github.com/Skelf-Research/mpl
-repo_name: Skelf-Research/mpl
+repo_url: https://github.com/tokenshore/mpl
+repo_name: tokenshore/mpl
 edit_uri: edit/main/documentation/docs/
 
 copyright: Copyright &copy; 2024-2026 Skelf Research
@@ -51,7 +51,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Skelf-Research/mpl
+      link: https://github.com/tokenshore/mpl
   generator: false
 
 extra_css:

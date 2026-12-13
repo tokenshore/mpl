@@ -19,12 +19,12 @@ Complete command reference for the `mpl` binary. The MPL CLI provides proxy mana
 === "Go Install"
 
     ```bash
-    go install github.com/Skelf-Research/mpl@latest
+    go install github.com/tokenshore/mpl@latest
     ```
 
 === "Binary Download"
 
-    Download the latest release from the [releases page](https://github.com/Skelf-Research/mpl/releases) and place the binary in your `$PATH`.
+    Download the latest release from the [releases page](https://github.com/tokenshore/mpl/releases) and place the binary in your `$PATH`.
 
 ---
 

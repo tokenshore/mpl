@@ -10,10 +10,10 @@ Welcome to the MPL community! MPL is an open-source project building the standar
 
 | Resource | Link |
 |----------|------|
-| **GitHub Repository** | [github.com/Skelf-Research/mpl](https://github.com/Skelf-Research/mpl) |
-| **Issue Tracker** | [GitHub Issues](https://github.com/Skelf-Research/mpl/issues) |
-| **Discussions** | [GitHub Discussions](https://github.com/Skelf-Research/mpl/discussions) |
-| **License** | [Apache 2.0](https://github.com/Skelf-Research/mpl/blob/main/LICENSE) |
+| **GitHub Repository** | [github.com/tokenshore/mpl](https://github.com/tokenshore/mpl) |
+| **Issue Tracker** | [GitHub Issues](https://github.com/tokenshore/mpl/issues) |
+| **Discussions** | [GitHub Discussions](https://github.com/tokenshore/mpl/discussions) |
+| **License** | [Apache 2.0](https://github.com/tokenshore/mpl/blob/main/LICENSE) |
 | **Current Version** | `0.1.0` |
 
 ## Get Involved
@@ -22,7 +22,7 @@ There are many ways to contribute to MPL, regardless of your experience level or
 
 ### Report Bugs
 
-Found a bug? Please [open an issue](https://github.com/Skelf-Research/mpl/issues/new) with:
+Found a bug? Please [open an issue](https://github.com/tokenshore/mpl/issues/new) with:
 
 - A clear, descriptive title
 - Steps to reproduce the behavior
@@ -32,7 +32,7 @@ Found a bug? Please [open an issue](https://github.com/Skelf-Research/mpl/issues
 
 ### Request Features
 
-Have an idea for a new feature or improvement? Start a [discussion](https://github.com/Skelf-Research/mpl/discussions/new?category=ideas) or [open a feature request](https://github.com/Skelf-Research/mpl/issues/new) describing:
+Have an idea for a new feature or improvement? Start a [discussion](https://github.com/tokenshore/mpl/discussions/new?category=ideas) or [open a feature request](https://github.com/tokenshore/mpl/issues/new) describing:
 
 - The problem you are trying to solve
 - Your proposed solution
@@ -91,7 +91,7 @@ MPL is licensed under the **Apache License 2.0**. This means you are free to:
 - Use patent claims of contributors
 - Place warranty on the software
 
-The full license text is available in the [LICENSE](https://github.com/Skelf-Research/mpl/blob/main/LICENSE) file in the repository.
+The full license text is available in the [LICENSE](https://github.com/tokenshore/mpl/blob/main/LICENSE) file in the repository.
 
 ## Code of Conduct
 
@@ -99,6 +99,6 @@ We are committed to providing a welcoming and inclusive experience for everyone.
 
 ## Stay Updated
 
-- **Star** the [repository](https://github.com/Skelf-Research/mpl) to receive notifications about new releases
+- **Star** the [repository](https://github.com/tokenshore/mpl) to receive notifications about new releases
 - **Watch** the repository for updates on issues and pull requests
-- Join [Discussions](https://github.com/Skelf-Research/mpl/discussions) for announcements and community conversations
+- Join [Discussions](https://github.com/tokenshore/mpl/discussions) for announcements and community conversations
