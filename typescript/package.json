@@ -38,11 +38,11 @@
   "license": "Apache-2.0",
   "homepage": "https://docs.skelfresearch.com/mpl",
   "bugs": {
-    "url": "https://github.com/Skelf-Research/mpl/issues"
+    "url": "https://github.com/tokenshore/mpl/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Skelf-Research/mpl.git",
+    "url": "https://github.com/tokenshore/mpl.git",
     "directory": "typescript"
   },
   "devDependencies": {

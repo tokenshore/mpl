@@ -65,7 +65,7 @@ MPL is a Rust workspace with Python and TypeScript SDKs. Depending on which comp
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/Skelf-Research/mpl.git
+git clone https://github.com/tokenshore/mpl.git
 cd mpl
 ```
 
@@ -210,7 +210,7 @@ mpl/
 # Fork on GitHub, then clone your fork
 git clone https://github.com/YOUR_USERNAME/mpl.git
 cd mpl
-git remote add upstream https://github.com/Skelf-Research/mpl.git
+git remote add upstream https://github.com/tokenshore/mpl.git
 ```
 
 ### 2. Create a Branch
@@ -477,8 +477,8 @@ npx prettier --write src/
 
 If you have questions about contributing:
 
-- Open a [Discussion](https://github.com/Skelf-Research/mpl/discussions) on GitHub
-- Check existing [Issues](https://github.com/Skelf-Research/mpl/issues) for related topics
+- Open a [Discussion](https://github.com/tokenshore/mpl/discussions) on GitHub
+- Check existing [Issues](https://github.com/tokenshore/mpl/issues) for related topics
 - Review the [documentation](../index.md) for context on the project
 
 We appreciate all contributions, from fixing typos to implementing major features. Thank you for helping improve MPL!

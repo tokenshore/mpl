@@ -2,7 +2,7 @@
 
 > Contracts, quality measurement, and audit trails for AI agent communication.
 
-[![CI](https://github.com/Skelf-Research/mpl/actions/workflows/ci.yaml/badge.svg)](https://github.com/Skelf-Research/mpl/actions/workflows/ci.yaml)
+[![CI](https://github.com/tokenshore/mpl/actions/workflows/ci.yaml/badge.svg)](https://github.com/tokenshore/mpl/actions/workflows/ci.yaml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/mpl)
 [![Security audit](https://img.shields.io/badge/security-cargo--audit-blue.svg)](.cargo/audit.toml)
@@ -11,7 +11,7 @@
   <a href="https://mpl.skelfresearch.com"><b>Website</b></a> •
   <a href="https://docs.skelfresearch.com/mpl">Documentation</a> •
   <a href="https://docs.skelfresearch.com/mpl/getting-started/quick-start/">Quick Start</a> •
-  <a href="https://github.com/Skelf-Research/mpl/discussions">Community</a> •
+  <a href="https://github.com/tokenshore/mpl/discussions">Community</a> •
   <a href="https://skelfresearch.com">Skelf Research</a>
 </p>
 
@@ -188,7 +188,7 @@ result.qomPassed; // true  — met quality thresholds
 ### Docker
 
 ```bash
-git clone https://github.com/Skelf-Research/mpl.git && cd mpl
+git clone https://github.com/tokenshore/mpl.git && cd mpl
 docker compose up -d
 curl http://localhost:9443/health  # {"status": "healthy"}
 ```
@@ -299,9 +299,13 @@ documentation/          Documentation site (MkDocs → docs.skelfresearch.com/mp
 
 See the [Contributing Guide](https://docs.skelfresearch.com/mpl/community/contributing/) for development setup and workflow.
 
+## Related projects
+
+mpl stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
+
 ## License
 
-MIT — [Open an issue](https://github.com/Skelf-Research/mpl/issues) if you have questions.
+MIT — [Open an issue](https://github.com/tokenshore/mpl/issues) if you have questions.
 
 ---
 

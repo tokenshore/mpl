@@ -42,9 +42,9 @@ dev = [
 [project.urls]
 Homepage = "https://docs.skelfresearch.com/mpl"
 Documentation = "https://docs.skelfresearch.com/mpl"
-Repository = "https://github.com/Skelf-Research/mpl"
-Issues = "https://github.com/Skelf-Research/mpl/issues"
-Changelog = "https://github.com/Skelf-Research/mpl/blob/main/CHANGELOG.md"
+Repository = "https://github.com/tokenshore/mpl"
+Issues = "https://github.com/tokenshore/mpl/issues"
+Changelog = "https://github.com/tokenshore/mpl/blob/main/CHANGELOG.md"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]

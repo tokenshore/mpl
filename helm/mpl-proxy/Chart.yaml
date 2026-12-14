@@ -13,11 +13,11 @@ keywords:
   - agents
   - proxy
 
-home: https://github.com/Skelf-Research/mpl
+home: https://github.com/tokenshore/mpl
 
 sources:
-  - https://github.com/Skelf-Research/mpl
+  - https://github.com/tokenshore/mpl
 
 maintainers:
   - name: MPL Team
-    url: https://github.com/Skelf-Research/mpl
+    url: https://github.com/tokenshore/mpl

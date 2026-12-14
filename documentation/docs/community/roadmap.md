@@ -156,8 +156,8 @@ Long-term vision items that are planned but not yet scheduled for a specific pha
 
 Have ideas for the roadmap? We welcome community input:
 
-- **Feature requests**: [Open an issue](https://github.com/Skelf-Research/mpl/issues/new) with the `enhancement` label
-- **Discuss priorities**: Join the conversation in [GitHub Discussions](https://github.com/Skelf-Research/mpl/discussions)
+- **Feature requests**: [Open an issue](https://github.com/tokenshore/mpl/issues/new) with the `enhancement` label
+- **Discuss priorities**: Join the conversation in [GitHub Discussions](https://github.com/tokenshore/mpl/discussions)
 - **Contribute directly**: See the [Contributing Guide](contributing.md) to help implement roadmap items
 
 !!! note "Roadmap Updates"
