@@ -53,7 +53,7 @@ Known CI breakage: every workflow references `dtolnay/rust-action`, which does n
 - `.cargo/audit.toml`: adding an ignore needs maintainer review.
 - Package names and registry metadata in `python/pyproject.toml` and `typescript/package.json`: publishing names are still being decided (#4).
 - README claims and install instructions: open an issue instead.
-- Security problems: report privately through GitHub's private vulnerability reporting (Security tab), not in a public issue.
+- Security problems: never open a public issue or PR. Report them privately from the repository's **Security** tab, then **Report a vulnerability**.
 
 ## Picking work
 
