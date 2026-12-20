@@ -517,7 +517,7 @@ pub async fn learning_stats(State(state): State<Arc<ProxyState>>) -> impl IntoRe
 
     // Get top stypes by sample count
     let mut stypes_sorted: Vec<_> = stats.into_iter().collect();
-    stypes_sorted.sort_by(|a, b| b.1.cmp(&a.1));
+    stypes_sorted.sort_by_key(|s| std::cmp::Reverse(s.1));
     let top_stypes: Vec<_> = stypes_sorted.into_iter().take(20).collect();
 
     Json(json!({

@@ -564,7 +564,7 @@ mpl validate \
   --registry ./registry
 
 # Lint registry structure
-mpl lint --registry ./registry
+mpl lint ./registry
 
 # Run conformance tests
 mpl conformance --registry ./registry --verbose

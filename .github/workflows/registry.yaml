@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Rust
-        uses: dtolnay/rust-action@stable
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Cache cargo
         uses: actions/cache@v4
@@ -38,7 +38,7 @@ jobs:
         run: cargo build --release --package mplx
 
       - name: Lint registry structure
-        run: ./target/release/mpl lint --registry ./registry
+        run: ./target/release/mpl lint ./registry
 
       - name: Validate all schemas
         run: |

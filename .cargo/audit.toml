@@ -18,4 +18,18 @@ ignore = [
     "RUSTSEC-2025-0119",  # number_prefix unmaintained (via indicatif via reqwest CLI)
     "RUSTSEC-2024-0436",  # paste unmaintained (via clap derive macros)
     "RUSTSEC-2025-0134",  # rustls-pemfile 1.x unmaintained (transitive via rustls 0.22)
+
+    # ---- Dev-dependencies only (mpl-proxy integration tests), never shipped ----
+    # rmcp 0.8 and a2a-rs 0.1 (-> reqwest 0.11 -> hyper-rustls 0.24 -> rustls 0.21,
+    # h2 0.3, webpki-roots 0.25) are pulled in only by
+    # crates/mpl-proxy/tests/{rmcp,a2a}_integration_test.rs. `cargo tree -e normal,build`
+    # shows none of them in the mpl-proxy / mplx binaries. Remove these once the
+    # tests are ported to rmcp >= 1.4 and a2a-rs >= 0.12.
+    "RUSTSEC-2026-0189",  # rmcp < 1.4
+    "RUSTSEC-2026-0462",  # rmcp < 3.9
+    "RUSTSEC-2026-0346",  # rustls 0.21 (via reqwest 0.11)
+    "RUSTSEC-2026-0349",  # rustls 0.21 (via reqwest 0.11)
+    "RUSTSEC-2026-0382",  # rustls-webpki 0.101 (via reqwest 0.11)
+    "RUSTSEC-2026-0381",  # webpki-roots 0.25 (via reqwest 0.11)
+    "RUSTSEC-2026-0258",  # h2 0.3 (via reqwest 0.11)
 ]
