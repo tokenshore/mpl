@@ -379,7 +379,7 @@ pub fn approve(path: &str, stype: Option<&str>, all: bool) -> Result<()> {
     let mut approved = 0;
 
     if all {
-        for (_, info) in state.schemas.iter_mut() {
+        for info in state.schemas.values_mut() {
             if info.status == "pending" {
                 info.status = "active".to_string();
                 info.updated_at = chrono::Utc::now().to_rfc3339();
