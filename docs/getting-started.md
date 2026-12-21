@@ -180,7 +180,7 @@ Add an example in `examples/team_meeting.json`:
 
 ```bash
 # Lint the registry structure
-mpl lint --registry ./registry
+mpl lint ./registry
 
 # Run conformance tests
 mpl conformance --registry ./registry --verbose

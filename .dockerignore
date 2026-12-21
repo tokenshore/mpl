@@ -46,7 +46,8 @@ CONTRIBUTING.md
 LICENSE
 README.md
 
-# tests + fixtures aren't needed in the runtime image
+# tests aren't needed in the runtime image. Benches stay in the context:
+# crates/mpl-protocol declares [[bench]] targets, and cargo refuses to parse
+# the manifest if those files are missing.
 crates/*/tests/
-crates/*/benches/
 examples/

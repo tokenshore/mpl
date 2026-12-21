@@ -526,7 +526,9 @@ mod tests {
         let mut validator = SchemaValidator::new();
         let mut schema = unevaluated_schema(None);
         schema["$schema"] = json!("https://mpl.dev/schemas/assertions.json");
-        validator.register("org.test.MplDocType.v1", schema).unwrap();
+        validator
+            .register("org.test.MplDocType.v1", schema)
+            .unwrap();
 
         let result = validator
             .validate("org.test.MplDocType.v1", &json!({"a": 1, "b": 2}))

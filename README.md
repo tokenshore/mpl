@@ -299,6 +299,8 @@ documentation/          Documentation site (MkDocs → docs.skelfresearch.com/mp
 
 See the [Contributing Guide](https://docs.skelfresearch.com/mpl/community/contributing/) for development setup and workflow.
 
+Releases: update `CHANGELOG.md`, then tag `vX.Y.Z` and push the tag. The release notes come from that version's changelog section; see [RELEASE.md](RELEASE.md) for the full steps.
+
 ## Related projects
 
 mpl stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
@@ -317,4 +319,4 @@ MIT — [Open an issue](https://github.com/tokenshore/mpl/issues) if you have qu
 
 **Related projects:** [savanty](https://savanty.skelfresearch.com) (English → constraint solver) · [compere](https://compere.skelfresearch.com) (pairwise ranking) · [l0l1](https://l0l1.skelfresearch.com) (AI SQL co-pilot)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>

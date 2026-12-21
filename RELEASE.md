@@ -26,7 +26,9 @@ and this file in sync.
 
 4. **Update `CHANGELOG.md`.** Move `[Unreleased]` to a new
    `[X.Y.Z] - YYYY-MM-DD` section. Leave `[Unreleased]` empty for the next
-   cycle.
+   cycle. The release notes are taken from this section, so it must exist:
+   if `release.yaml` can't find `## [X.Y.Z]`, it fails before publishing
+   anything.
 
 5. **Commit and tag.**
    ```bash
@@ -39,7 +41,8 @@ and this file in sync.
 6. **Wait for `release.yaml`.** It will:
    - re-verify all four CI gates,
    - `cargo publish` each crate in dep order with index-propagation pauses,
-   - open a GitHub Release with auto-generated notes.
+   - open a GitHub Release whose body is the `## [X.Y.Z]` section of
+     `CHANGELOG.md`, followed by GitHub's auto-generated PR list.
 
 7. **Verify on crates.io** that the five crates show the new version. If
    something failed mid-publish, finish the remaining publishes manually:
