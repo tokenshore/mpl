@@ -299,6 +299,8 @@ documentation/          Documentation site (MkDocs → docs.skelfresearch.com/mp
 
 See the [Contributing Guide](https://docs.skelfresearch.com/mpl/community/contributing/) for development setup and workflow.
 
+Releases: update `CHANGELOG.md`, then tag `vX.Y.Z` and push the tag. The release notes come from that version's changelog section; see [RELEASE.md](RELEASE.md) for the full steps.
+
 ## Related projects
 
 mpl stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
