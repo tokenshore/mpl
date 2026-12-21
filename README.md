@@ -319,4 +319,4 @@ MIT — [Open an issue](https://github.com/tokenshore/mpl/issues) if you have qu
 
 **Related projects:** [savanty](https://savanty.skelfresearch.com) (English → constraint solver) · [compere](https://compere.skelfresearch.com) (pairwise ranking) · [l0l1](https://l0l1.skelfresearch.com) (AI SQL co-pilot)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>
